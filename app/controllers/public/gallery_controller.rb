@@ -1,4 +1,4 @@
-class Public::GalleryController < ApplicationController
+class Public::GalleryController < ::PublicController
   def show
   end
 end

@@ -3,6 +3,7 @@ source "https://rubygems.org"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 gem "propshaft"
 
+gem 'bootstrap', '>= 5.2.3'
 gem "devise", "~> 5.0"
 
 gem 'pg', '>= 1.5.9'
@@ -53,3 +54,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "cssbundling-rails", "~> 1.4"
+
+gem "foreman", "~> 0.90.0", group: :development

@@ -1,0 +1,39 @@
+nav.navbar {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  background-color: #202A44;
+  color: #CACACA;
+  padding: 10px 20px;
+
+  ul {
+    li {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: inline-block;
+      margin-right: 20px;
+    }
+  }
+
+  a {
+    color: #CACACA;
+    text-decoration: none;
+  }
+  a:hover {
+    color: darken(#CACACA, 15%);
+    text-decoration: underline;
+  }
+}
+
+body {
+  background-color: #D2B48C !important;
+  color: #393939 !important;
+}
+
+footer {
+  background-color: #202A44;
+  color: #CACACA;
+  padding: 10px 20px;
+  text-align: center;
+}
