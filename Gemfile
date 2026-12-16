@@ -5,6 +5,7 @@ gem "propshaft"
 
 gem 'bootstrap', '>= 5.2.3'
 gem "devise", "~> 5.0"
+gem 'ransack'
 
 gem 'pg', '>= 1.5.9'
 gem "puma", ">= 5.0"

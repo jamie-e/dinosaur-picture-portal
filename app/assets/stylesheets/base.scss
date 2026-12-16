@@ -44,6 +44,60 @@ nav.navbar {
   }
 }
 
+.btn-success {
+  background-color: darken(#ADEBB3, 15%);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: darken(#28a745, 15%);
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
+.btn-secondary {
+  background-color: #9A9A9A;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: darken(#6c757d, 15%);
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
+.btn-danger {
+  background-color: #FF7F7F;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: darken(#dc3545, 15%);
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
 .devise-container {
   width: 70%;
   margin: 0 auto;
@@ -58,8 +112,18 @@ nav.navbar {
   }
 }
 
+table.table {
+  --bs-table-bg: #{darken(#DDEEFA, 10%)};
+  background-color: darken(#DDEEFA, 10%);
+  border: 2px solid #393939;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
 body {
-  background-color: #D2B48C !important;
+  background-color: #DDEEFA !important;
   color: #393939 !important;
 }
 
