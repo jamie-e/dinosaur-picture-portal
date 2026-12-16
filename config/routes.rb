@@ -11,7 +11,11 @@ Rails.application.routes.draw do
         patch :toggle_active
       end
     end
-    resources :users, only: %i[index new create edit update destroy]
+    resources :users, only: %i[index new create edit update] do
+      member do
+        patch :toggle_active
+      end
+    end
   end
 
   namespace :public, path: "" do

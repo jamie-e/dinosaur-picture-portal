@@ -8,6 +8,11 @@ class User < ApplicationRecord
   validates :password, presence: true, length: { minimum: 6 }
   validates :first_name, :last_name, presence: true
 
+  def active_for_authentication?
+    # Don't let inactive users log in
+    super && active?
+  end
+
   def full_name
     "#{first_name} #{last_name}"
   end

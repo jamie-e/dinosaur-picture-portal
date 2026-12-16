@@ -32,6 +32,15 @@ class Admin::UsersController < AdminController
     end
   end
 
+  def toggle_active
+    @user = User.find(params[:id])
+    if @user.update(active: !@user.active)
+      redirect_to admin_users_path, notice: "User was successfully updated."
+    else
+      redirect_to admin_users_path, alert: "User could not be updated."
+    end
+  end
+
   private
 
   def user_params
