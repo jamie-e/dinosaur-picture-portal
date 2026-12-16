@@ -1,4 +1,4 @@
-class Admin::PicturesController < ApplicationController
+class Admin::PicturesController < AdminController
   before_action :authenticate_user!
 
   def index

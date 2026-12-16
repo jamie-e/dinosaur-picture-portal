@@ -24,8 +24,13 @@
   </head>
 
   <body>
-    <%= render "layouts/navbar" %>
-    <%= yield %>
+    <%= render "layouts/admin_navbar" %>
+    <div class="admin-layout">
+      <%= render "layouts/admin_sidebar" %>
+      <main class="admin-layout__content">
+        <%= yield %>
+      </main>
+    </div>
     <%= render "layouts/footer" %>
   </body>
 </html>

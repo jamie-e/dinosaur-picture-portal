@@ -26,6 +26,38 @@ nav.navbar {
   }
 }
 
+.btn-primary {
+  background-color: #202A44;
+  color: #CACACA;
+  border: none;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: darken(#202A44, 15%);
+    color: #CACACA;
+    text-decoration: underline;
+  }
+}
+
+.devise-container {
+  width: 70%;
+  margin: 0 auto;
+  text-align: center;
+
+  a {
+    color: #393939;
+  }
+  a:hover {
+    color: darken(#393939, 15%);
+    text-decoration: underline;
+  }
+}
+
 body {
   background-color: #D2B48C !important;
   color: #393939 !important;

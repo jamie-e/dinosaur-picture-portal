@@ -1,0 +1,15 @@
+<nav class="navbar admin-navbar">
+  <h3>
+    <%= link_to "DinoBook", public_home_path %>
+  </h3>
+
+  <ul class="admin-navbar__account">
+    <% if user_signed_in? %>
+      <li><span><%= current_user.email %></span></li>
+      <li><%= link_to "Account", edit_user_registration_path %></li>
+      <li><%= button_to "Sign out", destroy_user_session_path, method: :delete %></li>
+    <% else %>
+      <li><%= link_to "Sign in", new_user_session_path %></li>
+    <% end %>
+  </ul>
+</nav>

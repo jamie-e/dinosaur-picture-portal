@@ -1,4 +1,4 @@
-class Admin::SpeciesController < ApplicationController
+class Admin::SpeciesController < AdminController
   before_action :authenticate_user!
 
   def index
