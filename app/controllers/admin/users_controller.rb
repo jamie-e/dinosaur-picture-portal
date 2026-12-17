@@ -1,6 +1,4 @@
 class Admin::UsersController < AdminController
-  before_action :authenticate_user!
-
   def index
     @search = User.ransack(params[:q])
     @users = @search.result(distinct: true).order(created_at: :desc)

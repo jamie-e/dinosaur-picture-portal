@@ -1,9 +1,16 @@
 <aside class="admin-sidebar">
   <nav aria-label="Admin navigation">
     <ul>
-      <li><%= link_to "Pictures", admin_pictures_path %></li>
-      <li><%= link_to "Species", admin_species_index_path %></li>
-      <li><%= link_to "Users", admin_users_path %></li>
+      <% admin_policy = policy(:admin) %>
+      <% if admin_policy.pictures? %>
+        <li><%= link_to "Pictures", admin_pictures_path %></li>
+      <% end %>
+      <% if admin_policy.species? %>
+        <li><%= link_to "Species", admin_species_index_path %></li>
+      <% end %>
+      <% if admin_policy.users? %>
+        <li><%= link_to "Users", admin_users_path %></li>
+      <% end %>
     </ul>
   </nav>
 </aside>
