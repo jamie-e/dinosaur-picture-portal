@@ -5,7 +5,12 @@ Rails.application.routes.draw do
   root "public/home#show"
 
   namespace :admin do
-    resources :pictures, only: %i[index new create edit update destroy]
+    resources :pictures, only: %i[index new create edit update] do
+      member do
+        patch :toggle_active
+        patch :toggle_public
+      end
+    end
     resources :species, only: %i[index new create edit update] do
       member do
         patch :toggle_active

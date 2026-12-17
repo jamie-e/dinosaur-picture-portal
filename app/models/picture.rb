@@ -5,4 +5,12 @@ class Picture < ApplicationRecord
   has_one_attached :image
 
   validates :image, :title, presence: true
+
+  def self.ransackable_associations(auth_object = nil)
+    ["species", "user"]
+  end
+
+  def self.ransackable_attributes(auth_object = nil)
+    ["show_on_public_site", "species_id", "title", "user_id"]
+  end
 end
