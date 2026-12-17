@@ -1,0 +1,135 @@
+nav.navbar {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  background-color: #202A44;
+  color: #CACACA;
+  padding: 10px 20px;
+
+  ul {
+    li {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: inline-block;
+      margin-right: 20px;
+    }
+  }
+
+  a {
+    color: #CACACA;
+    text-decoration: none;
+  }
+  a:hover {
+    color: darken(#CACACA, 15%);
+    text-decoration: underline;
+  }
+}
+
+.btn-primary {
+  background-color: #202A44;
+  color: #CACACA;
+  border: none;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: darken(#202A44, 15%);
+    color: #CACACA;
+    text-decoration: underline;
+  }
+}
+
+.btn-success {
+  background-color: darken(#ADEBB3, 15%);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: darken(#28a745, 15%);
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
+.btn-secondary {
+  background-color: #9A9A9A;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: darken(#6c757d, 15%);
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
+.btn-danger {
+  background-color: #FF7F7F;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: darken(#dc3545, 15%);
+    color: #fff;
+    text-decoration: underline;
+  }
+}
+
+.devise-container {
+  width: 70%;
+  margin: 0 auto;
+  text-align: center;
+
+  a {
+    color: #393939;
+  }
+  a:hover {
+    color: darken(#393939, 15%);
+    text-decoration: underline;
+  }
+}
+
+table.table {
+  --bs-table-bg: #{darken(#DDEEFA, 10%)};
+  background-color: darken(#DDEEFA, 10%);
+  border: 2px solid #393939;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+body {
+  background-color: #DDEEFA !important;
+  color: #393939 !important;
+}
+
+footer {
+  background-color: #202A44;
+  color: #CACACA;
+  padding: 10px 20px;
+  text-align: center;
+}

@@ -1,0 +1,9 @@
+one:
+  name: Ceratosaurus
+  classification: dinosaur
+  active: true
+
+two:
+  name: Dunkleosteus
+  classification: fish
+  active: true

@@ -1,0 +1,23 @@
+{
+  "name": "app",
+  "private": "true",
+  "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "autoprefixer": "^10.7.1",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "nodemon": "^3.1.14",
+    "postcss": "^8.5.35",
+    "postcss-cli": "^12.0.0",
+    "sass": "^1.109.0"
+  },
+  "scripts": {
+    "build:css:compile": "sass ./app/assets/stylesheets/application.bootstrap.scss:./app/assets/builds/application.css --no-source-map --load-path=node_modules && sass ./app/assets/stylesheets/admin.scss:./app/assets/builds/admin.css --no-source-map && sass ./app/assets/stylesheets/public.scss:./app/assets/builds/public.css --no-source-map",
+    "build:css:prefix": "postcss ./app/assets/builds/application.css --use=autoprefixer --output=./app/assets/builds/application.css && postcss ./app/assets/builds/admin.css --use=autoprefixer --output=./app/assets/builds/admin.css && postcss ./app/assets/builds/public.css --use=autoprefixer --output=./app/assets/builds/public.css",
+    "build:css": "yarn build:css:compile && yarn build:css:prefix",
+    "watch:css": "nodemon --watch ./app/assets/stylesheets/ --ext scss --exec \"yarn build:css\""
+  },
+  "browserslist": [
+    "defaults"
+  ]
+}

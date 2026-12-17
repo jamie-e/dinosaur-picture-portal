@@ -1,0 +1,75 @@
+<div class="admin-header">
+  <h2>Pictures</h2>
+  <%= link_to 'Add Picture', new_admin_picture_path, class: 'btn btn-primary mb-3' %>
+</div>
+
+<div class="admin-search">
+  <%= search_form_for @search, url: admin_pictures_path, method: :get, html: { class: 'form-inline mb-3' } do |f| %>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="form-group mr-2">
+          <%= f.label :name, 'Search by Name', class: 'form-label' %>
+          <br />
+          <%= f.search_field :title_or_species_name_cont, class: 'form-control', placeholder: 'Enter title or species name...' %>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-check mt-4">
+          <%= hidden_field_tag 'q[active_only]', '0' %>
+          <%= check_box_tag 'q[active_only]', '1', @active_only, class: 'form-check-input' %>
+          <%= label_tag 'q_active_only', 'Active Only?', class: 'form-check-label' %>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="form-check mt-4">
+          <%= hidden_field_tag 'q[public_only]', '0' %>
+          <%= check_box_tag 'q[public_only]', '1', @public_only, class: 'form-check-input' %>
+          <%= label_tag 'q_public_only', 'Public Only?', class: 'form-check-label' %>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4">
+        <%= f.submit 'Search', class: 'btn btn-secondary mt-3' %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Species</th>
+      <th>Uploaded By</th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @pictures.each do |picture| %>
+      <tr>
+        <td><%= picture.title %></td>
+        <td><%= picture.species.name %></td>
+        <td><%= picture.user.full_name %></td>
+        <td>
+          <%= link_to 'Edit', edit_admin_picture_path(picture), class: 'btn btn-sm btn-secondary' %>
+
+          <% if picture.public? %>
+            <%= button_to 'Make Private', toggle_public_admin_picture_path(picture), method: :patch, data: { turbo_confirm: 'Are you sure?' }, form: { class: 'd-inline' }, class: 'btn btn-sm btn-success' %>
+          <% else %>
+            <%= button_to 'Make Public', toggle_public_admin_picture_path(picture), method: :patch, form: { class: 'd-inline' }, class: 'btn btn-sm btn-success' %>
+          <% end %>
+
+          <% if picture.active? %>
+            <%= button_to 'Deactivate', toggle_active_admin_picture_path(picture), method: :patch, data: { turbo_confirm: 'Are you sure?' }, form: { class: 'd-inline' }, class: 'btn btn-sm btn-danger' %>
+          <% else %>
+            <%= button_to 'Activate', toggle_active_admin_picture_path(picture), method: :patch, form: { class: 'd-inline' }, class: 'btn btn-sm btn-success' %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
