@@ -2,10 +2,11 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
+  enum :role, { admin: 0, user: 1 }
+
   has_many :pictures, dependent: :destroy
 
   validates :email, presence: true, uniqueness: true
-  validates :password, presence: true, length: { minimum: 6 }
   validates :first_name, :last_name, presence: true
 
   def active_for_authentication?

@@ -1,6 +1,4 @@
 class Admin::SpeciesController < AdminController
-  before_action :authenticate_user!
-
   def index
     search_params = params[:q]&.except(:active_only)
     active_only_param = params.dig(:q, :active_only)
