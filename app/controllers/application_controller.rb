@@ -9,6 +9,10 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
+  def after_sign_in_path_for(_resource)
+    admin_dashboard_path
+  end
+
   private
 
   def user_not_authorized

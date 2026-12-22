@@ -5,6 +5,7 @@ gem "propshaft"
 
 gem 'bootstrap', '>= 5.2.3'
 gem "devise", "~> 5.0"
+gem 'letter_opener'
 gem 'pundit'
 gem 'ransack'
 

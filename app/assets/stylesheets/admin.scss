@@ -53,6 +53,19 @@
   }
 }
 
+.recent-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  div {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px;
+    background-color: #C9C9C9;
+  }
+}
+
 .admin-sidebar {
   flex: 0 0 220px;
   padding: 20px;

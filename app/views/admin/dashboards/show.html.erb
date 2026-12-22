@@ -1,0 +1,16 @@
+<h1>Admin Dashboard</h1>
+<p>Welcome to the admin dashboard. Here you can manage pictures, species, and users.</p>
+
+<div class="admin-dashboard">
+  <h3>Recent Pictures</h3>
+  <div class="recent-pictures">
+    <% @recent_pictures.each do |picture| %>
+      <div>
+        <strong><%= picture.title %></strong>
+        <div>
+          <%= image_tag picture.image.variant(:thumbnail) if picture.image.attached? %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

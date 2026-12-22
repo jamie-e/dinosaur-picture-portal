@@ -2,7 +2,10 @@ class Picture < ApplicationRecord
   belongs_to :species
   belongs_to :user
 
-  has_one_attached :image
+  has_one_attached :image do |attachable|
+    attachable.variant :small, resize_to_limit: [800, 800]
+    attachable.variant :thumbnail, resize_to_limit: [200, 200]
+  end
 
   validates :image, :title, presence: true
 

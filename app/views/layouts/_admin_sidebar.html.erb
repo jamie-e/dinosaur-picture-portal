@@ -2,6 +2,9 @@
   <nav aria-label="Admin navigation">
     <ul>
       <% admin_policy = policy(:admin) %>
+      <% if admin_policy.dashboards? %>
+        <li><%= link_to "Dashboard", admin_dashboard_path %></li>
+      <% end %>
       <% if admin_policy.pictures? %>
         <li><%= link_to "Pictures", admin_pictures_path %></li>
       <% end %>

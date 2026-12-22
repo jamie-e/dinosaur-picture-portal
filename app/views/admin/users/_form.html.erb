@@ -1,0 +1,44 @@
+<%= form_for [:admin, @user], html: { class: 'form-horizontal' } do |f| %>
+  <div class="row">
+    <div class="col-md-5">
+      <div class="form-group mb-3">
+        <%= f.label :email, class: 'control-label' %>
+        <%= f.email_field :email, class: 'form-control' %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= f.label :first_name, class: 'control-label' %>
+        <%= f.text_field :first_name, class: 'form-control' %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= f.label :last_name, class: 'control-label' %>
+        <%= f.text_field :last_name, class: 'form-control' %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= f.label :role, class: 'control-label' %>
+        <%= f.select :role, User.roles.keys.map { |role| [role.humanize, role] }, { include_blank: 'Select Role' }, class: 'form-control' %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= f.label :active, class: 'control-label' %>
+        <%= f.check_box :active %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= f.label :password, class: 'control-label' %>
+        <%= f.password_field :password, class: 'form-control' %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= f.label :password_confirmation, class: 'control-label' %>
+        <%= f.password_field :password_confirmation, class: 'form-control' %>
+      </div>
+
+      <div class="form-group mb-3">
+        <%= f.submit class: 'btn btn-primary' %>
+      </div>
+    </div>
+  </div>
+<% end %>
