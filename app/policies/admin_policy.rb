@@ -1,6 +1,10 @@
 class AdminPolicy < ApplicationPolicy
+  def dashboards?
+    user&.present?
+  end
+
   def pictures?
-    user.present?
+    user&.present?
   end
 
   def species?

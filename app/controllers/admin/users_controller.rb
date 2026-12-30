@@ -1,7 +1,12 @@
 class Admin::UsersController < AdminController
   def index
-    @search = User.ransack(params[:q])
-    @users = @search.result(distinct: true).order(created_at: :desc)
+    search_params = params[:q]&.except(:active_only)
+    active_only_param = params.dig(:q, :active_only)
+    @active_only = active_only_param.nil? || ActiveModel::Type::Boolean.new.cast(active_only_param)
+    @search = User.ransack(search_params)
+    @users = @search.result(distinct: true)
+    @users = @users.where(active: true) if @active_only
+    @users = @users.order(created_at: :desc)
   end
 
   def new
@@ -42,6 +47,14 @@ class Admin::UsersController < AdminController
   private
 
   def user_params
-    params.require(:user).permit(:email, :password, :password_confirmation)
+    params.require(:user).permit(
+      :email,
+      :password,
+      :password_confirmation,
+      :first_name,
+      :last_name,
+      :role,
+      :active
+    )
   end
 end

@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   root "public/home#show"
 
   namespace :admin do
+    resource :dashboard, only: %i[show]
     resources :pictures, only: %i[index new create edit update] do
       member do
         patch :toggle_active
