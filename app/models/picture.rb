@@ -1,6 +1,8 @@
 class Picture < ApplicationRecord
   belongs_to :species
   belongs_to :user
+  has_many :user_likes, dependent: :destroy
+  has_many :user_picture_comments, dependent: :destroy
 
   has_one_attached :image do |attachable|
     attachable.variant :small, resize_to_limit: [800, 800]

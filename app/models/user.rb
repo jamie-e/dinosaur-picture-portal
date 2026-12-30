@@ -6,6 +6,9 @@ class User < ApplicationRecord
   enum :role, { admin: 0, user: 1 }
 
   has_many :pictures, dependent: :destroy
+  has_many :user_likes, dependent: :destroy
+  has_many :liked_pictures, through: :user_likes, source: :picture
+  has_many :user_picture_comments, dependent: :destroy
 
   validates :email, presence: true, uniqueness: true
   validates :first_name, :last_name, presence: true
